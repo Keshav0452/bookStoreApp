@@ -33,7 +33,7 @@ function Banner() {
           </div>
 
           
-          <button className="btn btn-secondary mt-4 mb-4 ">Secondary</button>
+          <button className="btn btn-secondary mt-4 mb-4 ">Get Started</button>
         </div>
         <div className="w-full md:w-1/2 order-1">
             <img src="/book.jpg" alt="Banner" className="h-full w-full mt-5 "  />

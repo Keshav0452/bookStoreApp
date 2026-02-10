@@ -1,10 +1,11 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import Login from "./Login";
-
-
+import Logout from "./Logout";
+import { useAuth } from "../context/AuthProvider";
 
 const Navbar = () => {
+  const [authUser, setAuthUser] = useAuth()
 
   const [theme,setTheme] = useState(localStorage.getItem("theme")?localStorage.getItem("theme"):"light");
   const element = document.documentElement;
@@ -62,7 +63,7 @@ const Navbar = () => {
   return (
     <>
        <div
-        className={` max-w-screen-2xl container mx-auto md:px-20 px-4   fixed top-0 left-0 right-0 z-50 ${
+        className={` max-w-screen-2xl container mx-auto md:px-20 px-4  fixed top-0 left-0 right-0 z-50 ${
           sticky
             ? "sticky-navbar shadow-md bg-base-200  duration-300 transition-all ease-in-out"
             : ""
@@ -161,14 +162,21 @@ const Navbar = () => {
               </svg>
             </label>
 
-            <div className="">
-              <a className="bg-black text-white p-2 m-3 rounded cursor-pointer hover:bg-slate-700"
-              onClick={()=>document.getElementById("my_modal_3").showModal()}
-              >
-                Login
-              </a>
-              <Login />
-            </div>
+            {authUser ? (
+              <Logout />
+            ) : (
+              <div className="">
+                <a
+                  className="bg-black text-white px-3 py-2 rounded-md hover:bg-slate-800 duration-300 cursor-pointer"
+                  onClick={() =>
+                    document.getElementById("my_modal_3").showModal()
+                  }
+                >
+                  Login
+                </a>
+                <Login />
+              </div>
+            )}
           </div>
         </div>
       </div>
